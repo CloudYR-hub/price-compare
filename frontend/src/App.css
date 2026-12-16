@@ -32,24 +32,6 @@
   color: inherit;
 }
 
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--brand);
-  position: relative;
-  flex: none;
-}
-
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  inset: 8px 7px 8px 7px;
-  border: 2px solid #fff;
-  border-top: none;
-  border-radius: 0 0 4px 4px;
-}
-
 .brand-text {
   font-size: 1.15rem;
   font-weight: 400;
@@ -118,17 +100,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.role-tag {
-  margin-left: 0.5rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  background: var(--good-bg);
-  color: var(--good);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
 }
 
 /* ---------- Layout ---------- */

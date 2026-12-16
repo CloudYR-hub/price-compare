@@ -102,7 +102,6 @@ export default function App() {
       <header className="site-header">
         <div className="header-inner">
           <button type="button" className="brand" onClick={() => setPage('catalog')}>
-            <span className="brand-mark" aria-hidden="true" />
             <span className="brand-text">
               Price<strong>Compare</strong>
             </span>
@@ -155,7 +154,6 @@ export default function App() {
 
             <span className="user-chip" title={user.email}>
               {user.email}
-              {user.role === 'admin' && <span className="role-tag">admin</span>}
             </span>
 
             <button type="button" className="small" onClick={logout}>

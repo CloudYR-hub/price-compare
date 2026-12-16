@@ -48,7 +48,6 @@ export default function AuthPage({ onLogin }: Props) {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <span className="brand-mark" aria-hidden="true" />
           <span className="brand-text">
             Price<strong>Compare</strong>
           </span>
