@@ -1,24 +1,27 @@
-import path from 'node:path';
-import dotenv from 'dotenv';
-import { Pool } from 'pg';
+import { Pool, types } from 'pg';
+import { env } from './env';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+// A DATE column has no time and no timezone, but pg turns it into a JS Date,
+// which JSON then writes in UTC: 2026-12-13 becomes "2026-12-12T22:00:00.000Z"
+// in Lithuania. Keeping it as the plain "YYYY-MM-DD" string avoids that.
+types.setTypeParser(types.builtins.DATE, (value) => value);
 
 const pool = new Pool({
-    user: process.env.POSTGRES_USER,
-    host: process.env.POSTGRES_HOST,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    port: Number(process.env.POSTGRES_PORT  ),
+  user: env.db.user,
+  host: env.db.host,
+  database: env.db.database,
+  password: env.db.password,
+  port: env.db.port,
 });
-async function verifyConnection(): Promise<void>{
-    try{
-        const client = await pool.connect();
-        console.log("Connected to PostgresSQL database");
-        client.release();
-    } catch(error){
-        console.error('Error connecting to the database', error);
-    }
+
+async function verifyConnection(): Promise<void> {
+  try {
+    const client = await pool.connect();
+    console.log('Connected to PostgreSQL database');
+    client.release();
+  } catch (error) {
+    console.error('Error connecting to the database', error);
+  }
 }
 
 verifyConnection();

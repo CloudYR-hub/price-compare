@@ -2,3 +2,7 @@
 node_modules/
 dist/
 CLAUDE.md
+certs/
+*.pem
+*.key
+*.crt
