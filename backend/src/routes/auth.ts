@@ -12,9 +12,7 @@ const router = express.Router();
 
 const BCRYPT_ROUNDS = 10;
 
-// Used when the email does not exist, so that a wrong email and a wrong
-// password take the same amount of time to answer. Without it, response time
-// would reveal which emails are registered.
+
 const DUMMY_HASH = '$2b$10$T1FHt94Iq5CL9ZjKp/4sKOvd7GztAMgSmOi6T/BLEI598j4cYxmD2';
 
 type Credentials = {
@@ -37,7 +35,7 @@ router.post('/register', async (req: Request, res: Response) => {
     return;
   }
 
-  // Stored lowercase so Rokas@x.lt and rokas@x.lt cannot both register.
+  
   const normalisedEmail = email.trim().toLowerCase();
 
   const existing = await pool.query('SELECT id FROM users WHERE email = $1', [
