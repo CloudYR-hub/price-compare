@@ -19,7 +19,6 @@ type ProductBody = {
   category?: unknown;
 };
 
-// Returns the cleaned-up product, or an error message to send back as 400.
 function readProductBody(body: ProductBody):
   | { ok: true; name: string; size: number; unit: string; category: string }
   | { ok: false; error: string } {

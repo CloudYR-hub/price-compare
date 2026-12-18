@@ -18,8 +18,7 @@ type PriceBody = {
   is_sale?: unknown;
 };
 
-// Adding a price is admin-only: this is how leaflet prices get in.
-router.post('/', requireAuth, requireAdmin, async (req: Request, res: Response) => {
+  router.post('/', requireAuth, requireAdmin, async (req: Request, res: Response) => {
   const body = req.body as PriceBody;
 
   if (!isPositiveInteger(body.product_id)) {
@@ -59,7 +58,6 @@ router.post('/', requireAuth, requireAdmin, async (req: Request, res: Response) 
   const productId = Number(body.product_id);
   const shopId = Number(body.shop_id);
 
-  // Checked here so a bad id gives a clear 400 instead of a foreign key error.
   const exists = await pool.query(
     `SELECT
        (SELECT COUNT(*) FROM products WHERE id = $1) AS product_count,

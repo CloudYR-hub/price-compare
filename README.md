@@ -175,7 +175,7 @@ Užduotyje reikalaujamos kibernetinio saugumo technologijos ir kaip jos įgyvend
 
 - **Rate limiting**: 100 užklausų / 15 min bendrai ir 10 užklausų / 15 min
   prisijungimui bei registracijai (apsauga nuo slaptažodžių perrinkimo).
-- **Užklausos kūno ribos**: 10 kB JSON, 10 MB PDF failui.
+- **Užklausos kūno ribos**: 10 kB JSON, 25 MB PDF failui.
 - **Laiko ribos jungtims**: `headersTimeout` 10 s, `requestTimeout` 30 s,
   `keepAliveTimeout` 5 s — apsauga nuo „slowloris“ tipo atakos, kai klientas laiko
   jungtį atvirą siųsdamas duomenis po baitą.
@@ -225,8 +225,10 @@ frontend/src
   format.ts            kainų ir dydžių formatavimas (lt-LT: 1,09 €)
   components/Catalog.tsx      katalogo lentelė su kainomis visuose centruose
   components/BasketPanel.tsx  krepšelis ir palyginimo rezultatai
-  components/AdminBar.tsx     PDF įkėlimas ir rankinis prekių/kainų įrašymas
-  components/AccountPanel.tsx prisijungimas ir registracija
+  components/AuthPage.tsx     prisijungimas ir registracija
+  components/AdminPage.tsx    administratoriaus puslapis (sujungia du žemiau)
+  components/PdfImport.tsx    leidinio PDF įkėlimas
+  components/ManualEntry.tsx  rankinis prekių ir kainų įrašymas
   App.tsx              vieno puslapio išdėstymas ir bendra būsena
 
 db/schema.sql          lentelės, ENUM tipai, CHECK apribojimai

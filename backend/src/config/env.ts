@@ -1,11 +1,10 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
 
-// The one place the .env file is read. Everything else imports `env` from here.
+
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
-// Startup fails immediately if a required value is missing, instead of the app
-// starting and breaking later on the first request.
+
 function required(name: string): string {
   const value = process.env[name];
 
@@ -16,8 +15,6 @@ function required(name: string): string {
   return value;
 }
 
-// Both schemes are allowed so the frontend works whether it runs over http or
-// https. It is still a fixed whitelist, not "any origin".
 const DEFAULT_ORIGINS = 'http://localhost:5173,https://localhost:5173';
 
 export const env = {
@@ -27,7 +24,6 @@ export const env = {
     .map((origin) => origin.trim())
     .filter((origin) => origin !== ''),
   jwtSecret: required('JWT_SECRET'),
-  // Optional: without it the leaflet upload answers 503 instead of parsing.
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? '',
   jwtExpiresInSeconds: 2 * 60 * 60,
   certDir: path.resolve(__dirname, '../../certs'),
